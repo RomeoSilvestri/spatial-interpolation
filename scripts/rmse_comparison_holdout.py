@@ -1,12 +1,16 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from package.idw import holdout_idw
-from package.kriging import holdout_kriging
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+
+from spatial_interpolation.idw import holdout_idw
+from spatial_interpolation.kriging import holdout_kriging
 
 
-readings = pd.read_csv("data/merged_data.csv")
-boundary = pd.read_csv("data/boundary_tres.csv")
+readings = pd.read_csv("../data/merged_data.csv")
+boundary = pd.read_csv("../data/boundary_tres.csv")
 
 rmse_results1 = holdout_idw(readings, boundary, 100, 2, 0.8)
 rmse_results2 = holdout_kriging(readings, boundary, 100, 10, 0.8)
@@ -39,4 +43,4 @@ plt.xlabel('', fontsize=14)
 plt.legend(fontsize=12)
 
 plt.tight_layout()
-plt.savefig('images/rmse_comparison_holdout.png')
+plt.savefig('../images/rmse_comparison_holdout.png')

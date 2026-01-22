@@ -2,12 +2,16 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-from package.idw import holdout_idw, kfoldcv_idw
-from package.kriging import holdout_kriging, kfoldcv_kriging
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+
+from spatial_interpolation.idw import holdout_idw, kfoldcv_idw
+from spatial_interpolation.kriging import holdout_kriging, kfoldcv_kriging
 
 
-readings = pd.read_csv("data/merged_data.csv")
-boundary = pd.read_csv("data/boundary_tres.csv")
+readings = pd.read_csv("../data/merged_data.csv")
+boundary = pd.read_csv("../data/boundary_tres.csv")
 
 rmse_results1 = holdout_idw(readings, boundary, 100, 2, 0.8)
 rmse_results2 = holdout_kriging(readings, boundary, 100, 100, 0.8)
@@ -39,4 +43,4 @@ sns.boxplot(data=combined_df, x="Validation Technique", y="RMSE", hue="Interpola
 plt.gca().set_facecolor('white')
 
 plt.tight_layout()
-plt.savefig('images/rmse_comparison_boxplots.png')
+plt.savefig('../images/rmse_comparison_boxplots.png')

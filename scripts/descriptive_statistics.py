@@ -2,7 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-file_path = 'data/merged_data.csv'
+file_path = '../data/merged_data.csv'
 df = pd.read_csv(file_path)
 
 df['timestamp'] = pd.to_datetime(df['timestamp'], errors='coerce')
@@ -37,7 +37,7 @@ legend_elements = [
 plt.legend(handles=legend_elements, loc='upper right')
 
 plt.tight_layout()
-plt.savefig('images/time_series_tens.png')
+plt.savefig('../images/time_series_tens.png')
 plt.show()
 
 
@@ -57,7 +57,7 @@ table.set_fontsize(10)
 table.scale(1, 1.5)
 
 latex_table = df_descr.to_latex(index=True, column_format='|c|c|c|c|c|c|', bold_rows=True)
-with open('descriptive_statistics.tex', 'w') as f:
+with open('../data/descriptive_statistics.tex', 'w') as f:
     f.write(latex_table)
 
-plt.savefig('images/descriptive_statistics.png')
+plt.savefig('../images/descriptive_statistics.png')

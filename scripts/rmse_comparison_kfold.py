@@ -1,12 +1,16 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-from package.idw import kfoldcv_idw
-from package.kriging import kfoldcv_kriging
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))
+
+from spatial_interpolation.idw import kfoldcv_idw
+from spatial_interpolation.kriging import kfoldcv_kriging
 
 
-readings = pd.read_csv("data/merged_data.csv")
-boundary = pd.read_csv("data/boundary_tres.csv")
+readings = pd.read_csv("../data/merged_data.csv")
+boundary = pd.read_csv("../data/boundary_tres.csv")
 
 rmse_results1 = kfoldcv_idw(readings, boundary, 100, 2, 6)
 rmse_results2 = kfoldcv_kriging(readings, boundary, 100, 10, 6)
@@ -39,4 +43,4 @@ plt.xlabel('', fontsize=14)
 plt.legend(fontsize=12)
 
 plt.tight_layout()
-plt.savefig('images/rmse_comparison_kfold.png')
+plt.savefig('../images/rmse_comparison_kfold.png')

@@ -118,7 +118,7 @@ def plot_idw(xi, yi, zi, readings, title='IDW Interpolation'):
     #plt.xlabel('Longitude')
     #plt.ylabel('Latitude')
     plt.title(title)
-    plt.savefig('mappa.png')
+    plt.savefig('images/mappa_idw.png')
     plt.show()
 
 
